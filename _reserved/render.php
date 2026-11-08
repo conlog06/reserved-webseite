@@ -35,6 +35,7 @@ function rs_render_page(string $html, array $c, bool $admin = false): string {
     $handle = $S['instagram'] ?: 'reserved.social';
 
     $pal = in_array($S['palette'] ?? '', ['rosa', 'blau', 'rosa-blau'], true) ? str_replace('-', ' ', $S['palette']) : '';
+    $html = (string)preg_replace('~(<html\b[^>]*?)\s+data-palette="[^"]*"~i', '$1', $html, 1);
     $html = (string)preg_replace('~<html\b~i', '<html data-cms-live data-api="' . e(rs_url('_reserved/api.php')) . '"' . ($pal !== '' ? ' data-palette="' . $pal . '"' : ''), $html, 1);
     if (!empty($c['ig']['section'])) $html = (string)preg_replace('~(<[a-z]+\b[^>]*\bdata-feed)\s+hidden~i', '$1', $html);
     if (empty($c['ugc']['on'])) for ($i = 0; $i < 4 && str_contains($html, '<!--cms:ugclink-->'); $i++) $html = rs_block($html, 'ugclink', '');

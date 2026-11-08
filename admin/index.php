@@ -1505,7 +1505,7 @@ head('Admin – reserved.social', true);
     <p class="hint">Gilt für die ganze Webseite. Zum Vergleichen vorher anschauen: Link öffnen, unten zwischen den Farben umschalten (nur du siehst das).</p>
     <form method="post" class="form"><?= $hidden('palette') ?>
       <div class="pal-pick"><?php foreach (['original' => ['Original', 'Creme, Sand, Terrakotta', ['#F4F1EA', '#EFE9DC', '#B8593F', '#2B2622']], 'rosa' => ['Rosa', 'Zartrosa statt Beige', ['#FBEFED', '#F7E1DD', '#B8593F', '#2B2622']], 'blau' => ['Hellblau', 'Mehr hellblaue Akzente', ['#F4F1EA', '#E4ECF4', '#A9BFD4', '#B8593F']], 'rosa-blau' => ['Rosa + Blau', 'Zartrosa mit hellblauen Akzenten', ['#FBEFED', '#E4ECF4', '#A9BFD4', '#B8593F']]] as $k => [$t, $d, $cols]): ?>
-        <label class="pal-opt"><input type="radio" name="palette" value="<?= $k ?>"<?= ($S['palette'] ?? 'original') === $k ? ' checked' : '' ?>><span class="pal-sw"><?php foreach ($cols as $col): ?><i style="background:<?= $col ?>"></i><?php endforeach; ?></span><b><?= $t ?></b><small><?= $d ?></small>
+        <label class="pal-opt"><input type="radio" name="palette" value="<?= $k ?>"<?= ($S['palette'] ?? 'rosa') === $k ? ' checked' : '' ?>><span class="pal-sw"><?php foreach ($cols as $col): ?><i style="background:<?= $col ?>"></i><?php endforeach; ?></span><b><?= $t ?></b><small><?= $d ?></small>
           <a href="<?= e(rs_url('?farbe=' . $k)) ?>" target="_blank" rel="noopener">Ansehen ↗</a></label>
       <?php endforeach; ?></div>
       <button class="btn">Farbwelt übernehmen</button>
