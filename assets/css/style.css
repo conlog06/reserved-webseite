@@ -1759,3 +1759,8 @@ html[data-palette~="rosa"] .hero-photo-pic{border-color:#FFF8F6}
 @media (max-width:720px){.hero-photo-pic{border-width:5px;border-radius:22px}.hero-photo .hero-me-tag{left:-8px;bottom:22px}.hero-photo .hero-me-tag b{font-size:1.5rem}}
 .hero-visual:has(.hero-photo) .float-week{top:auto;bottom:30%;right:-6%}
 @media (max-width:720px){.hero-visual:has(.hero-photo) .float-week{bottom:26%;right:-1%}}
+
+/* Coaching & Content-Plan: erst sichtbar, wenn im Admin eingeschaltet */
+html:not([data-coaching-on]) [data-coaching]{display:none!important}
+html:not([data-coaching-on]) .paths{grid-template-columns:minmax(0,1fr)}
+@media (min-width:900px){html:not([data-coaching-on]) .paths .path-list{columns:2;column-gap:40px}html:not([data-coaching-on]) .paths .path-list li{break-inside:avoid}html:not([data-coaching-on]) .paths .path > p{max-width:60ch}html:not([data-coaching-on]) .paths .path > .btn{align-self:flex-start}}

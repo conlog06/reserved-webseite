@@ -447,6 +447,9 @@ if ($post) {
             rs_save_config($c); flash('Einstellungen gespeichert.'); back();
         /* ----- Funnel ----- */
         /* ----- UGC-Seite ----- */
+        case 'coaching':
+            $c['site']['coaching'] = !empty($_POST['coaching']);
+            rs_save_config($c); flash($c['site']['coaching'] ? 'Coaching & Content-Plan sind jetzt auf der Webseite sichtbar.' : 'Coaching & Content-Plan sind ausgeblendet.'); back('#coaching');
         case 'palette':
             $pv = (string)($_POST['palette'] ?? 'original');
             $c['site']['palette'] = in_array($pv, ['original', 'rosa', 'blau', 'rosa-blau'], true) ? $pv : 'original';
@@ -1038,6 +1041,7 @@ head('Admin – reserved.social', true);
 ?>
   <div class="page-head"><div><h1>Funnel</h1><p class="sub">Kostenloser Content-Plan: Download-Seite → Danke-Seite mit Angebot. Hier siehst du, wer ihn sich geholt hat.</p></div>
     <div class="btnrow"><a class="btn btn-ghost btn-small" href="<?= e(rs_url('plan/')) ?>" target="_blank" rel="noopener">Download-Seite ansehen ↗</a></div></div>
+  <?php if (empty($c['site']['coaching'])): ?><div class="flash warn">Der Content-Plan ist auf der Webseite noch ausgeblendet. Einschalten unter <a href="?tab=einstellungen#coaching">Einstellungen → Coaching &amp; Content-Plan</a>. Hier kannst du schon alles vorbereiten.</div><?php endif; ?>
   <nav class="subnav"><a href="#eintraege">Einträge</a><a href="#einstellungen">Zustellung, Texte &amp; Angebot</a><a href="#pdf">PDF</a></nav>
   <section class="kpis k6">
     <div class="kpi"><span>Eingetragen</span><b><?= $n(count($subs)) ?></b></div>
@@ -1499,7 +1503,7 @@ head('Admin – reserved.social', true);
   </section>
 <?php /* ======================= EINSTELLUNGEN ======================= */ else: ?>
   <div class="page-head"><div><h1>Einstellungen</h1><p class="sub">Kontakt &amp; E-Mails, Impressum, Datenschutz, Anmeldung &amp; Sicherheit, Statistik.</p></div></div>
-  <nav class="subnav"><a href="#allgemein">Kontakt &amp; Rechtliches</a><a href="#farben">Farbwelt</a><a href="#sicherheit">Anmeldung &amp; Sicherheit</a></nav>
+  <nav class="subnav"><a href="#allgemein">Kontakt &amp; Rechtliches</a><a href="#farben">Farbwelt</a><a href="#coaching">Coaching</a><a href="#sicherheit">Anmeldung &amp; Sicherheit</a></nav>
   <section class="card" id="farben">
     <h2>Farbwelt</h2>
     <p class="hint">Gilt für die ganze Webseite. Zum Vergleichen vorher anschauen: Link öffnen, unten zwischen den Farben umschalten (nur du siehst das).</p>
@@ -1509,6 +1513,14 @@ head('Admin – reserved.social', true);
           <a href="<?= e(rs_url('?farbe=' . $k)) ?>" target="_blank" rel="noopener">Ansehen ↗</a></label>
       <?php endforeach; ?></div>
       <button class="btn">Farbwelt übernehmen</button>
+    </form>
+  </section>
+  <section class="card" id="coaching">
+    <h2>Coaching &amp; Content-Plan</h2>
+    <p class="hint">Solange das aus ist, sind auf der Webseite ausgeblendet: die Karte „Strategie &amp; Coaching“, die Leistung „Coaching“ mit Unterseite, die FAQ-Frage dazu, „Selbst lernen“ in Formular und Fit-Check sowie die Download-Seite für den kostenlosen Content-Plan (PDF). Texte bleiben gespeichert – einfach einschalten, wenn es losgeht.</p>
+    <form method="post" class="form"><?= $hidden('coaching') ?>
+      <label class="check"><input type="checkbox" name="coaching" value="1"<?= !empty($S['coaching']) ? ' checked' : '' ?>> Coaching &amp; kostenlosen Content-Plan auf der Webseite zeigen</label>
+      <button class="btn">Speichern</button>
     </form>
   </section>
   <section class="card" id="allgemein">

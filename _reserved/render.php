@@ -30,12 +30,17 @@ function rs_inline_css(string $html): string {
     return (string)preg_replace('~<link rel="stylesheet" href="(\.\./)?assets/css/style\.css">~', '<style>' . str_replace(['\\', '$'], ['\\\\', '\\$'], $css) . '</style>', $html, 1);
 }
 
+/** Coaching & Content-Plan erst später: Einträge dazu werden markiert und ausgeblendet, solange es aus ist */
+function rs_is_coaching(string $t): bool { return (bool)preg_match('/coaching|content-plan/i', $t); }
+function rs_coaching_attr(string $t): string { return rs_is_coaching($t) ? ' data-coaching' : ''; }
+
 function rs_render_page(string $html, array $c, bool $admin = false): string {
     $S = $c['site'];
     $handle = $S['instagram'] ?: 'reserved.social';
 
     $pal = in_array($S['palette'] ?? '', ['rosa', 'blau', 'rosa-blau'], true) ? str_replace('-', ' ', $S['palette']) : '';
     $html = (string)preg_replace('~(<html\b[^>]*?)\s+data-palette="[^"]*"~i', '$1', $html, 1);
+    if (!empty($S['coaching'])) $html = (string)preg_replace('~<html\b~i', '<html data-coaching-on', $html, 1);
     $html = (string)preg_replace('~<html\b~i', '<html data-cms-live data-api="' . e(rs_url('_reserved/api.php')) . '"' . ($pal !== '' ? ' data-palette="' . $pal . '"' : ''), $html, 1);
     if (!empty($c['ig']['section'])) $html = (string)preg_replace('~(<[a-z]+\b[^>]*\bdata-feed)\s+hidden~i', '$1', $html);
     if (empty($c['ugc']['on'])) for ($i = 0; $i < 4 && str_contains($html, '<!--cms:ugclink-->'); $i++) $html = rs_block($html, 'ugclink', '');
@@ -78,7 +83,7 @@ function rs_render_page(string $html, array $c, bool $admin = false): string {
 
     /* Leistungen als Zeilen */
     $sv = '';
-    foreach (rs_services($c) as $i => $x) $sv .= rs_svc_row($x, $i + 1, rs_url('leistungen/' . $x['slug'] . '/'));
+    foreach (rs_services_public($c) as $i => $x) $sv .= rs_svc_row($x, $i + 1, rs_url('leistungen/' . $x['slug'] . '/'));
     if ($sv !== '') $html = rs_block($html, 'services', $sv);
 
     /* Reel-Statistiken (nur mit echten Einträgen) */
@@ -91,7 +96,7 @@ function rs_render_page(string $html, array $c, bool $admin = false): string {
 
     /* Häufige Fragen */
     $faq = '';
-    foreach ((array)($S['faq'] ?? []) as $f) if (trim($f['q'] ?? '') !== '') $faq .= '<details><summary>' . e($f['q']) . '</summary><p>' . rs_fmt((string)$f['a']) . '</p></details>';
+    foreach ((array)($S['faq'] ?? []) as $f) if (trim($f['q'] ?? '') !== '') $faq .= '<details' . rs_coaching_attr($f['q'] . ' ' . $f['a']) . '><summary>' . e($f['q']) . '</summary><p>' . rs_fmt((string)$f['a']) . '</p></details>';
     if ($faq !== '') $html = rs_block($html, 'homefaq', $faq);
     else $html = (string)preg_replace('~\s*<!-- =+ FAQ =+ -->.*?</section>~s', '', $html, 1);
 
@@ -365,7 +370,7 @@ function rs_render_angebot(string $html, array $c): string {
 
     /* FAQ */
     $faq = '';
-    foreach ($A['faq'] as $f) if (trim($f['q'] ?? '') !== '') $faq .= '<details class="reveal"><summary>' . e($f['q']) . '</summary><p>' . rs_fmt((string)$f['a']) . '</p></details>';
+    foreach ($A['faq'] as $f) if (trim($f['q'] ?? '') !== '') $faq .= '<details class="reveal"' . rs_coaching_attr($f['q'] . ' ' . $f['a']) . '><summary>' . e($f['q']) . '</summary><p>' . rs_fmt((string)$f['a']) . '</p></details>';
     $html = (string)preg_replace('~<div class="faq">.*?</div>\s*</div>\s*</section>~s', '<div class="faq">' . str_replace(['\\', '$'], ['\\\\', '\$'], $faq) . '</div></div></section>', $html, 1);
     if ($faq === '') $A['show']['faq'] = false;
 
@@ -446,11 +451,16 @@ function rs_services(array $c): array {
     }
     return $out;
 }
+function rs_svc_is_coaching(array $x): bool { return $x['slug'] === 'coaching' || rs_is_coaching((string)$x['t']); }
 function rs_svc_row(array $x, int $n, string $href): string {
     $t = e($x['t']);
     $h = !empty($x['p_on']) ? '<a href="' . e($href) . '" class="svc-a">' . $t . '</a>' : $t;
     return '<div class="svc-row reveal"><span class="svc-n">' . sprintf('%02d', $n) . '</span><h3>' . $h . (trim($x['tag'] ?? '') !== '' ? ' <small>' . e($x['tag']) . '</small>' : '') . '</h3>'
         . '<p>' . e($x['d'] ?? '') . (!empty($x['p_on']) ? ' <span class="svc-more" aria-hidden="true">Mehr erfahren <svg><use href="#i-arrow"/></svg></span>' : '') . '</p></div>';
+}
+/** Leistungen, die auf der Webseite erscheinen (Coaching erst, wenn es im Admin eingeschaltet ist) */
+function rs_services_public(array $c): array {
+    return array_values(array_filter(rs_services($c), fn($x) => !empty($c['site']['coaching']) || !rs_svc_is_coaching($x)));
 }
 /** Füllt die Vorlage _reserved/leistung.html (auch für die statische Version ohne PHP) */
 function rs_leistung_fill(string $tpl, array $list, int $i): string {
@@ -480,13 +490,13 @@ function rs_leistung_fill(string $tpl, array $list, int $i): string {
     return $html;
 }
 function rs_render_leistung(string $tpl, array $c, int $i): string {
-    $html = rs_render_page(rs_leistung_fill($tpl, rs_services($c), $i), $c);
+    $html = rs_render_page(rs_leistung_fill($tpl, rs_services_public($c), $i), $c);
     if (empty($c['check']['on'])) $html = rs_block($html, 'fitlink', '');
     return $html;
 }
 /** Index der Leistung zur Adresse oder -1 */
 function rs_leistung_find(array $c, string $slug): int {
-    foreach (rs_services($c) as $i => $x) if ($x['slug'] === $slug && !empty($x['p_on'])) return $i;
+    foreach (rs_services_public($c) as $i => $x) if ($x['slug'] === $slug && !empty($x['p_on'])) return $i;
     return -1;
 }
 

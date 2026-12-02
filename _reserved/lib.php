@@ -135,6 +135,7 @@ function rs_defaults(): array {
         'secret' => '',
         'site' => [
             'email' => 'reserved.social@web.de',
+            'coaching' => false,                  // Coaching & Content-Plan (PDF) erst später: aus = ausgeblendet
             'palette' => 'rosa',              // Farbwelt: original · rosa · blau · rosa-blau
             'instagram' => 'reserved.social',
             'mail_from' => '',                    // z. B. noreply@reserved-social.de (eigene Domain, sonst Spam)
@@ -145,7 +146,7 @@ function rs_defaults(): array {
             'hero_lead' => 'Wir übernehmen Instagram & TikTok für Betriebe und Personal Brands in Osnabrück und Umgebung – **Monat für Monat**, von der Idee über den Dreh bis zum Community Management. Du kümmerst dich ums Geschäft.',
             'proof' => [
                 ['v' => '9:16', 't' => 'Content fürs Handy – Reels & TikTok'],
-                ['v' => '1:1', 't' => 'Coaching, wenn du selbst drehen willst'],
+                ['v' => '24 h', 't' => 'Antwort auf deine Anfrage – in der Regel'],
                 ['v' => '60', 't' => 'Minuten Umkreis um Osnabrück'],
             ],
             'fw_title' => 'Gemacht für Betriebe', 'fw_script' => 'von hier.',

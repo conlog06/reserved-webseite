@@ -9,8 +9,8 @@ declare(strict_types=1);
 if (PHP_SAPI !== 'cli') { http_response_code(403); exit; }
 require __DIR__ . '/lib.php';
 $root = rs_root();
-$c = ['site' => ['services' => rs_defaults()['site']['services']]];
-$list = rs_services($c);
+$c = ['site' => ['services' => rs_defaults()['site']['services'], 'coaching' => !empty(rs_defaults()['site']['coaching'])]];
+$list = rs_services_public($c);
 $tpl = (string)file_get_contents(__DIR__ . '/leistung.html');
 foreach (glob($root . '/leistungen/*/index.html') ?: [] as $f) { @unlink($f); @rmdir(dirname($f)); }
 foreach ($list as $i => $x) {

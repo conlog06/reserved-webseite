@@ -58,3 +58,8 @@ AddType application/manifest+json .webmanifest
 <IfModule mod_deflate.c>
   AddOutputFilterByType DEFLATE text/html text/css application/javascript application/json image/svg+xml application/manifest+json
 </IfModule>
+
+# Projekt-Dateien (README, CLAUDE.md, Batch) nicht ausliefern
+<FilesMatch "\.(md|bat)$">
+  Require all denied
+</FilesMatch>

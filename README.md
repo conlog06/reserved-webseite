@@ -22,6 +22,7 @@ Gebaut nach demselben Prinzip wie die LoggX-Seite: **PHP ohne Datenbank** (Daten
 - **Instagram:** Beiträge selbst hochladen (Bild, Karussell oder Reel-Video, Text, Link, Datum, Likes) – oder automatisch per Zugangsschlüssel. Anzahl Beiträge, Follower-Zahl.
 - **Anmeldung & Sicherheit (Einstellungen):** Passwort + optionale **Zwei-Faktor-Anmeldung** (Authenticator-App wie Google/Microsoft Authenticator oder iPhone „Passwörter“, QR-Code, 8 Notfall-Codes, „Diesem Gerät 30 Tage vertrauen“), „Passwort vergessen?“ mit Link per Mail (30 Min. gültig), Schutz gegen Durchprobieren. Notfall ohne Handy und Notfall-Codes: per FTP `_reserved/data/zwei-faktor.php` löschen → Zwei-Faktor ist aus.
 - **Farbwelt (Einstellungen):** Rosa (Standard), Original (Zartrosa statt Beige), Hellblau (mehr hellblaue Akzente) oder Rosa + Blau. Vorschau ohne Umstellen: Link mit `?farbe=rosa`, `?farbe=blau` oder `?farbe=rosa-blau` – unten erscheint eine Leiste zum Umschalten (✕ beendet die Vorschau).
+- **Coaching & Content-Plan (Einstellungen):** standardmäßig aus – dann sind Coaching-Karte, Leistung „Coaching“, FAQ-Frage, „Selbst lernen“ und die PDF-Download-Seite ausgeblendet. Ein Haken schaltet alles ein.
 - **Einstellungen:** Online/Wartung, E-Mail-Empfänger & Absender, Test-Mail, Impressum, Datenschutzerklärung (Vorlage oder eigener Text), Statistik an/aus, Passwort.
 
 **Animationen & Scrollen**
@@ -67,6 +68,10 @@ Gebaut nach demselben Prinzip wie die LoggX-Seite: **PHP ohne Datenbank** (Daten
 php -S localhost:8123 _reserved/testserver.php
 ```
 Seite: http://localhost:8123 · Admin: http://localhost:8123/admin/ (Einrichtungscode wird lokal direkt angezeigt, E-Mails landen in `_reserved/data/mail-test.log`).
+
+## KI-Dateien
+- `llms.txt`: Beschreibung der Agentur für KI-Assistenten (ChatGPT, Perplexity …), wird mit der Seite ausgeliefert.
+- `CLAUDE.md`: Projekt-Hinweise für KI-Coding-Assistenten (Aufbau, Regeln, Befehle) – wird nicht ausgeliefert.
 
 ## Struktur
 ```

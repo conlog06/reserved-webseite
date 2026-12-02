@@ -141,7 +141,7 @@
     }
     if (e.key === 'Escape' && !typing) { back(); return; }
     if (!typing && /^[a-zA-Z]$/.test(e.key) && !e.metaKey && !e.ctrlKey && !e.altKey) {
-      const opt = $$('.fc-opt input', step)[e.key.toUpperCase().charCodeAt(0) - 65];
+      const opt = $$('.fc-opt input', step).filter(i => i.closest('.fc-opt').offsetParent !== null)[e.key.toUpperCase().charCodeAt(0) - 65];
       if (opt) { opt.click(); }
     }
   });

@@ -107,7 +107,7 @@ if ($mode === 'prelaunch' && !$bypass) {
     $track('(launch)'); exit;
 }
 if ($isLp && empty($c['angebot']['on']) && !$admin) { header('Location: ' . rs_url(''), true, 302); exit; }
-if (($isPlan || $isDanke) && empty($c['funnel']['on']) && !$admin) { header('Location: ' . rs_url(''), true, 302); exit; }
+if (($isPlan || $isDanke) && (empty($c['funnel']['on']) || empty($c['site']['coaching'])) && !$admin) { header('Location: ' . rs_url(''), true, 302); exit; }
 if ($isTermin && empty($c['booking']['on']) && !$admin) { header('Location: ' . rs_url('#kontakt'), true, 302); exit; }
 if ($isUgc && empty($c['ugc']['on']) && !$admin) { header('Location: ' . rs_url('ueber-mich/'), true, 302); exit; }
 $lsIdx = $lsSlug !== null ? rs_leistung_find($c, $lsSlug) : -1;
