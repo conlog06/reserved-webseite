@@ -136,8 +136,8 @@
     intro.from(heroReveals.filter(function (el) { return el !== h1 && !el.classList.contains('pill'); }), { y: 22, duration: 0.9, stagger: 0.08 }, 0.15);
     $$('.hero-proof strong, .fact strong').forEach(function (el, i) { if (el.getBoundingClientRect().top < innerHeight) countUp(el, 1 + i * 0.12); else ST.create({ trigger: el, start: 'top 90%', once: true, onEnter: function () { countUp(el, 0.2); } }); });
     if ($('#weekDays')) intro.from('#weekDays i', { scale: 0, duration: 0.5, stagger: 0.06, ease: 'back.out(3)' }, 1.3);
-    if ($('.phone')) {
-      intro.from('.phone', { y: 90, rotate: 14, autoAlpha: 0, duration: 1.4, ease: 'power4.out' }, 0.4);
+    if ($('.phone, .hero-photo')) {
+      intro.from('.phone, .hero-photo', { y: 90, rotate: 14, autoAlpha: 0, duration: 1.4, ease: 'power4.out' }, 0.4);
       if ($('.blob')) intro.from('.blob', { scale: 0.6, autoAlpha: 0, duration: 1.4 }, 0.4);
       intro.from('.float-card', { scale: 0.6, autoAlpha: 0, duration: 0.9, stagger: 0.15, ease: 'back.out(1.8)' }, 1.1);
       if ($('.badge')) intro.from('.badge', { scale: 0, rotate: -120, duration: 1, ease: 'back.out(1.6)' }, 1.25);
@@ -149,8 +149,8 @@
     }
     // Parallaxe beim Herausscrollen
     var scrub = { trigger: hero, start: 'top top', end: 'bottom top', scrub: true };
-    if ($('.phone')) {
-      gsap.fromTo('.phone', { yPercent: 0, rotate: 2 }, { yPercent: -10, rotate: -2, ease: 'none', immediateRender: false, scrollTrigger: scrub });
+    if ($('.phone, .hero-photo')) {
+      gsap.fromTo('.phone, .hero-photo', { yPercent: 0, rotate: 2 }, { yPercent: -8, rotate: -1, ease: 'none', immediateRender: false, scrollTrigger: scrub });
       if ($('.blob')) gsap.to('.blob', { scale: 1.2, ease: 'none', scrollTrigger: scrub });
       if ($('.badge')) gsap.to('.badge svg', { rotate: 160, ease: 'none', scrollTrigger: scrub });
       if ($('.float-quote')) gsap.to('.float-quote', { yPercent: -40, ease: 'none', scrollTrigger: scrub });

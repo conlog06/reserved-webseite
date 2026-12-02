@@ -1284,7 +1284,7 @@ head('Admin – reserved.social', true);
   $ig = $c['ig']; $connected = $ig['token'] !== ''; $P = $igData['profile'] ?? null;
   $daysLeft = $ig['token_expires'] ? (int)floor(($ig['token_expires'] - time()) / 86400) : null;
 ?>
-  <div class="page-head"><div><h1>Instagram</h1><p class="sub">Was im Instagram-Bereich und im Handy oben auf der Webseite erscheint.</p></div></div>
+  <div class="page-head"><div><h1>Instagram</h1><p class="sub">Was im Instagram-Bereich der Webseite erscheint.</p></div></div>
   <?php $manual = ($ig['source'] ?? 'manual') === 'manual' || !$connected; $mposts = rs_ig_manual(); ?>
   <section class="card" id="beitraege">
     <h2>Beiträge auf der Webseite</h2>
@@ -1297,7 +1297,7 @@ head('Admin – reserved.social', true);
         <label>Follower <small>(nur bei „Selbst hochladen“, leer = ausblenden)</small><input name="m_followers" value="<?= e($ig['m_followers']) ?>" inputmode="numeric" placeholder="z. B. 1250"></label>
         <label>Beiträge gesamt <small>(leer = Anzahl hier)</small><input name="m_posts" value="<?= e($ig['m_posts']) ?>" inputmode="numeric"></label></div>
       <div class="cols"><label>Name im Profil<input name="m_name" value="<?= e($ig['m_name']) ?>" maxlength="80"></label>
-        <label class="check self-end"><input type="checkbox" name="on" value="1"<?= $ig['on'] ? ' checked' : '' ?>> Beiträge im Handy oben auf der Startseite zeigen</label></div>
+        <?php if ($ig['on']): ?><input type="hidden" name="on" value="1"><?php endif; ?></div>
       <label class="check"><input type="checkbox" name="section" value="1"<?= !empty($ig['section']) ? ' checked' : '' ?>> <span>Eigenen Instagram-Bereich „Frisch aus dem Feed“ auf der Startseite zeigen <small>(aktuell ausgeblendet)</small></span></label>
       <button class="btn btn-small">Speichern</button>
     </form>

@@ -1747,3 +1747,15 @@ html[data-palette~="blau"] .svc-n{color:var(--blau-text)}
 .foot-ic svg{width:17px;height:17px}
 .foot-ic:hover{border-color:var(--terra-hell);color:var(--creme)}
 .footer-big{font-size:clamp(2.1rem,4.6vw,3.6rem);letter-spacing:-.02em;line-height:1;padding:clamp(34px,4vw,48px) 0 clamp(14px,1.6vw,20px)}
+
+/* Startseite: Foto von Victoria statt Handy */
+.hero-photo{position:relative;z-index:2;display:block;width:min(370px,76vw);text-decoration:none;color:var(--kohle);transform:rotate(2deg)}
+.hero-photo-pic{display:block;aspect-ratio:4/5;border-radius:30px;overflow:hidden;border:7px solid #FBF9F4;box-shadow:0 50px 80px -34px rgba(43,38,34,.5),0 18px 30px -18px rgba(43,38,34,.3);background:var(--sand)}
+.hero-photo-pic img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;transition:transform 1s var(--ease)}
+@media (hover:hover){.hero-photo:hover .hero-photo-pic img{transform:scale(1.04)}}
+.hero-photo .hero-me-tag{right:auto;left:-26px;bottom:36px;transform:rotate(-4deg)}
+.hero-photo .hero-me-tag b{font-size:1.9rem}
+html[data-palette~="rosa"] .hero-photo-pic{border-color:#FFF8F6}
+@media (max-width:720px){.hero-photo-pic{border-width:5px;border-radius:22px}.hero-photo .hero-me-tag{left:-8px;bottom:22px}.hero-photo .hero-me-tag b{font-size:1.5rem}}
+.hero-visual:has(.hero-photo) .float-week{top:auto;bottom:30%;right:-6%}
+@media (max-width:720px){.hero-visual:has(.hero-photo) .float-week{bottom:26%;right:-1%}}
